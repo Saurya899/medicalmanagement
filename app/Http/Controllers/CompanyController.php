@@ -8,7 +8,8 @@ use Illuminate\Http\Request;
 class CompanyController extends Controller
 {
     public function company(){
-        return view('companies');
+        $allcompany = Company::all();
+        return view('companies',compact('allcompany'));
     }
     public function companystore(Request $request)
     {
@@ -25,5 +26,12 @@ class CompanyController extends Controller
 
       Company::create($data);
       return back()->with('success','Company created successfully');
+    }
+    
+    public function companydestroy($id){
+        
+        $company = Company::findOrFail($id);
+        $company->delete();
+        return back()->with('success','Company deleted successfully');
     }
 }

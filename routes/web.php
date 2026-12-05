@@ -22,6 +22,7 @@ Route::middleware('auth')->group(function(){
  Route::get('supplier',[SupplierController::class,'supplier'])->name('suppliers');
  Route::get('company',[CompanyController::class,'company'])->name('companies');
  Route::post('company.store',[CompanyController::class,'companystore'])->name('company.store');
+  Route::delete('company.destroy/{id}',[CompanyController::class,'companydestroy'])->name('company.destroy');
  Route::get('category',[CategoryController::class,'category'])->name('categories');
  Route::post('category.store',[CategoryController::class,'categorystore'])->name('category.store');
  Route::get('profile',[ProfileController::class,'profile'])->name('profile');

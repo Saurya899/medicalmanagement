@@ -111,50 +111,120 @@
           </form>
         </div>
 
-        <!-- COMPANIES GRID -->
-        <div class="row g-4">
-          <div class="col-xl-4 col-md-6">
-            <div class="card-saas p-4">
-              <div class="d-flex align-items-center gap-3 mb-3">
-                <div class="avatar-lg bg-gradient-primary text-white d-flex align-items-center justify-content-center fs-3 font-bold rounded-4">SP</div>
-                <div>
-                  <h5 class="fw-bold mb-0">Sun Pharma</h5>
-                  <span class="badge badge-soft-success">Verified Partner</span>
-                </div>
-              </div>
-              <p class="small text-muted mb-3">India's largest pharmaceutical company specializing in cardiology and neurology products.</p>
-              <div class="card-detail-box p-3 mb-3 small">
-                <div class="d-flex justify-content-between mb-1"><span>Products Stocked:</span><strong class="text-main">450 Items</strong></div>
-                <div class="d-flex justify-content-between mb-1"><span>Contact Person:</span><strong class="text-main">Amit Deshmukh</strong></div>
-                <div class="d-flex justify-content-between mb-1"><span>Location:</span><strong class="text-main">Mumbai, India</strong></div>
-                <div class="d-flex justify-content-between mb-1"><span>Email:</span><strong class="text-main">info@sunpharma.com</strong></div>
-                <div class="d-flex justify-content-between"><span>Phone:</span><strong class="text-main">+91 22 4324 4324</strong></div>
-              </div>
-              <a href="medicines.html" class="btn btn-sm btn-outline-primary w-100 rounded-pill">View Products</a>
-            </div>
-          </div>
+       
+<!-- COMPANIES GRID -->
+<div class="row g-4">
+    @foreach($allcompany as $company)
 
-          <div class="col-xl-4 col-md-6">
-            <div class="card-saas p-4">
-              <div class="d-flex align-items-center gap-3 mb-3">
-                <div class="avatar-lg bg-gradient-success text-white d-flex align-items-center justify-content-center fs-3 font-bold rounded-4">CP</div>
-                <div>
-                  <h5 class="fw-bold mb-0">Cipla Ltd</h5>
-                  <span class="badge badge-soft-success">Verified Partner</span>
+    <div class="col-xl-4 col-md-6">
+        <div class="card-saas p-4 h-100">
+
+            <!-- Company Header -->
+            <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="avatar-lg bg-gradient-primary text-white d-flex align-items-center justify-content-center rounded-4">
+                    <img
+                        src="https://ui-avatars.com/api/?name={{ urlencode($company->companyname) }}&background=0D8ABC&color=fff&size=100"
+                        alt="{{ $company->companyname }}"
+                        class="rounded-4"
+                        style="width:65px;height:65px;object-fit:cover;"
+                    >
                 </div>
-              </div>
-              <p class="small text-muted mb-3">Global pharmaceutical giant known for respiratory, anti-retroviral, and OTC drugs.</p>
-              <div class="card-detail-box p-3 mb-3 small">
-                <div class="d-flex justify-content-between mb-1"><span>Products Stocked:</span><strong class="text-main">380 Items</strong></div>
-                <div class="d-flex justify-content-between mb-1"><span>Contact Person:</span><strong class="text-main">Rohan Mehta</strong></div>
-                <div class="d-flex justify-content-between mb-1"><span>Location:</span><strong class="text-main">Mumbai, India</strong></div>
-                <div class="d-flex justify-content-between mb-1"><span>Email:</span><strong class="text-main">contact@cipla.com</strong></div>
-                <div class="d-flex justify-content-between"><span>Phone:</span><strong class="text-main">+91 22 2482 6000</strong></div>
-              </div>
-              <a href="medicines.html" class="btn btn-sm btn-outline-primary w-100 rounded-pill">View Products</a>
+
+                <div class="flex-grow-1 overflow-hidden">
+                    <h5 class="fw-bold mb-1 text-truncate">
+                        {{ $company->companyname }}
+                    </h5>
+
+                    <span class="badge badge-soft-success">
+                        {{ $company->partenerstatus }}
+                    </span>
+                </div>
             </div>
-          </div>
+
+            <!-- Company Description -->
+            <p class="small text-muted mb-3">
+                {{ $company->desc ?: 'No company description available.' }}
+            </p>
+
+            <!-- Company Details -->
+            <div class="card-detail-box p-3 mb-3 small">
+
+                <div class="d-flex justify-content-between gap-2 mb-2">
+                    <span>Products Stocked:</span>
+                    <strong class="text-main">
+                        {{ $company->stockcount }} Items
+                    </strong>
+                </div>
+
+                <div class="d-flex justify-content-between gap-2 mb-2">
+                    <span>Contact Person:</span>
+                    <strong class="text-main text-end">
+                        {{ $company->contactperson }}
+                    </strong>
+                </div>
+
+                <div class="d-flex justify-content-between gap-2 mb-2">
+                    <span>Location:</span>
+                    <strong class="text-main text-end">
+                        {{ $company->location }}
+                    </strong>
+                </div>
+
+                <div class="d-flex justify-content-between gap-2 mb-2">
+                    <span>Email:</span>
+                    <strong class="text-main text-end text-break">
+                        {{ $company->email ?: 'N/A' }}
+                    </strong>
+                </div>
+
+                <div class="d-flex justify-content-between gap-2">
+                    <span>Phone:</span>
+                    <strong class="text-main">
+                        {{ $company->phone ?: 'N/A' }}
+                    </strong>
+                </div>
+
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex flex-wrap gap-2 mt-auto">
+
+                <form
+                    action="{{ route('company.destroy', $company->id) }}"
+                    method="POST"
+                    class="flex-fill"
+                    onsubmit="return confirm('Are you sure you want to delete this company?')"
+                >
+                    @csrf
+                    @method('DELETE')
+
+                    <button type="submit"
+                        class="btn btn-sm btn-outline-danger w-100 rounded-pill">
+                        <i class="fa-solid fa-trash me-1"></i>
+                        Delete
+                    </button>
+                </form>
+
+                <a href=""
+                    class="btn btn-sm btn-outline-warning flex-fill rounded-pill">
+                    <i class="fa-solid fa-edit me-1"></i>
+                    Edit
+                </a>
+
+                <a href="{{ route('medicines') }}"
+                    class="btn btn-sm btn-outline-primary flex-fill rounded-pill">
+                    <i class="fa-solid fa-box-open me-1"></i>
+                    View Products
+                </a>
+
+            </div>
+
         </div>
+    </div>
+
+    @endforeach
+</div>
+
       </main>
 
       <footer class="mt-auto py-3 px-4 bg-card border-top text-center text-md-start">
