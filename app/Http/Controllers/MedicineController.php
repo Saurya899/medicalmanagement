@@ -20,5 +20,5 @@ class MedicineController extends Controller
             'allmedicine'
         ));
     }
-    public 
+   
 }
