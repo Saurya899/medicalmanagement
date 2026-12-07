@@ -30,77 +30,111 @@
         <!-- Page Header -->
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
           <div>
-            <h4 class="fw-bold mb-1">Medicines Master Inventory 💊</h4>
+            <h4 class="fw-bold mb-1">Medicines Master Inventory</h4>
             <p class="text-muted small mb-0">Browse, filter, and manage 50 pharmaceutical products and stock units.</p>
           </div>
           <div class="d-flex gap-2">
             <button class="btn btn-saas-primary btn-sm" onclick="document.getElementById('addMedicineFormCard').classList.toggle('d-none')"><i class="fa-solid fa-plus me-1"></i> Add Medicine</button>
           </div>
         </div>
-
+       {{-- success message  --}}
+        @if(session('success'))
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        @endif
         <!-- ADD MEDICINE FORM CARD (HIDDEN BY DEFAULT) -->
         <div class="card-saas p-4 mb-4 d-none" id="addMedicineFormCard">
           <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
             <h5 class="fw-bold mb-0 text-primary"><i class="fa-solid fa-prescription-bottle-medical me-2"></i> Add New Medicine Form</h5>
             <button type="button" class="btn btn-sm btn-outline-secondary rounded-circle" onclick="document.getElementById('addMedicineFormCard').classList.add('d-none')"><i class="fa-solid fa-xmark"></i></button>
           </div>
-          <form onsubmit="event.preventDefault(); showToast('Medicine Saved','New product added to inventory!','success');">
+          <form action="{{route('medicine.store')}}" method="post" onsubmit=" showToast('Medicine Saved','New product added to inventory!','success');">
+           @csrf
             <div class="row g-3">
               <div class="col-md-4">
                 <label class="form-label small fw-semibold">Medicine Brand Name</label>
-                <input type="text" class="form-control form-control-saas" placeholder="e.g. Paracetamol 650mg" required>
+                <input name="name" type="text" class="form-control form-control-saas" placeholder="e.g. Paracetamol 650mg" required>
               </div>
+              @error('name')
+                <div class="text-danger">{{$message}}</div> <br>
+              @enderror
               <div class="col-md-4">
                 <label class="form-label small fw-semibold">Generic Name / Active Formula</label>
-                <input type="text" class="form-control form-control-saas" placeholder="e.g. Acetaminophen" required>
+                <input name="genericname" type="text" class="form-control form-control-saas" placeholder="e.g. Acetaminophen" required>
               </div>
+               @error('genericname')
+                <div class="text-danger">{{$message}}</div> <br>
+              @enderror
               <div class="col-md-4">
                 <label class="form-label small fw-semibold">Category</label>
-                <select class="form-select form-select-saas" required>
-                  <option value="Tablet">Tablet</option>
-                  <option value="Capsule">Capsule</option>
-                  <option value="Syrup">Syrup</option>
-                  <option value="Injection">Injection</option>
-                  <option value="Cream">Cream / Gel</option>
+                <select name="category"  class="form-select form-select-saas" required>
+                  @foreach($category as $cat)
+                    <option value="{{$cat->id}}">{{$cat->name}}</option>
+                  @endforeach
                 </select>
               </div>
+               @error('category')
+                <div class="text-danger">{{$message}}</div> <br>
+              @enderror
               <div class="col-md-3">
                 <label class="form-label small fw-semibold">Pharma Company</label>
-                <select class="form-select form-select-saas" required>
-                  <option value="Sun Pharma">Sun Pharma</option>
-                  <option value="Cipla">Cipla</option>
-                  <option value="Dr. Reddy's">Dr. Reddy's</option>
-                  <option value="GSK">GSK</option>
+                <select name="company" class="form-select form-select-saas" required>
+                  @foreach($company as $cp)
+                    <option value="{{$cp->id}}">{{$cp->companyname}}</option>
+                  @endforeach
                 </select>
               </div>
+               @error('company')
+                <div class="text-danger">{{$message}}</div> <br>
+              @enderror
               <div class="col-md-3">
                 <label class="form-label small fw-semibold">Batch Number</label>
-                <input type="text" class="form-control form-control-saas" placeholder="#PCM-901" required>
+                <input name="bathcnumber" type="text" class="form-control form-control-saas" placeholder="#PCM-901" required>
               </div>
+               @error('batchnumber')
+                <div class="text-danger">{{$message}}</div> <br>
+              @enderror
               <div class="col-md-2">
                 <label class="form-label small fw-semibold">Purchase Price (₹)</label>
-                <input type="number" step="0.01" class="form-control form-control-saas" placeholder="10.00" required>
+                <input name="pprice" type="number" step="0.01" class="form-control form-control-saas" placeholder="10.00" required>
               </div>
+              @error('pprice')
+                <div class="text-danger">{{$message}}</div> <br>
+              @enderror
               <div class="col-md-2">
                 <label class="form-label small fw-semibold">Selling Price (₹)</label>
-                <input type="number" step="0.01" class="form-control form-control-saas" placeholder="15.00" required>
+                <input name="sprice" type="number" step="0.01" class="form-control form-control-saas" placeholder="15.00" required>
               </div>
+               @error('sprice')
+                <div class="text-danger">{{$message}}</div> <br>
+              @enderror
               <div class="col-md-2">
                 <label class="form-label small fw-semibold">Stock Qty</label>
-                <input type="number" class="form-control form-control-saas" placeholder="500" required>
+                <input name="stock" type="number" class="form-control form-control-saas" placeholder="500" required>
               </div>
+              @error('stock')
+                <div class="text-danger">{{$message}}</div> <br>
+              @enderror
               <div class="col-md-3">
                 <label class="form-label small fw-semibold">Expiry Date</label>
-                <input type="month" class="form-control form-control-saas" required>
+                <input name="expiry" type="month" class="form-control form-control-saas" required>
               </div>
+              @error('expiry')
+                <div class="text-danger">{{$message}}</div> <br>
+              @enderror
               <div class="col-md-3">
                 <label class="form-label small fw-semibold">Stock Status</label>
-                <select class="form-select form-select-saas" required>
+                <select name="status" class="form-select form-select-saas" required>
                   <option value="In Stock">In Stock</option>
                   <option value="Low Stock">Low Stock</option>
                   <option value="Out of Stock">Out of Stock</option>
                 </select>
               </div>
+               @error('status')
+                <div class="text-danger">{{$message}}</div> <br>
+              @enderror
             </div>
             <div class="mt-3 text-end">
               <button type="submit" class="btn btn-saas-primary px-4"><i class="fa-solid fa-check me-1"></i> Save Product to Inventory</button>
